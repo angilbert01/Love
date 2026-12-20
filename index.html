@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy belated birthday, Anshelma — September 23</title>
+  <meta name="description"
+    content="A belated birthday letter, photo archive, and wish for Anshelma on September 23." />
+
+  <!-- Self-hosted Newsreader & Public Sans from taste-skill (keep OFL.txt alongside) -->
+  <link rel="stylesheet" href="font.css" />
+  <link rel="stylesheet" href="menu.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="menu.js" defer></script>
+</head>
+
+<body class="locked">
+  <!-- Celebration confetti canvas (active only when blowing out the candle) -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       INTRO GATE (RESTRAINED EDITORIAL BLUSH SHEET · PIN 2309)
+       ========================================================= -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-sheet">
+      <h2 class="intro-title ts-title" id="intro-title">For Anshelma</h2>
+      <p class="intro-subtitle" id="intro-subtitle">
+        Enter September 23 as four digits to open this belated letter with music.
+      </p>
+
+      <div id="passcode-block" class="passcode-block">
+        <div class="passcode-dots" id="passcode-dots" aria-label="Enter four digit birthday code">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <p class="passcode-hint" id="passcode-hint">Four digits — day and month</p>
+        <p class="passcode-error" id="passcode-error" aria-live="polite"></p>
+
+        <div class="keypad" aria-label="Number pad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-action" data-key="clear" aria-label="Clear code">Clear</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-action" data-key="back" aria-label="Delete last digit">Back</button>
+        </div>
+      </div>
+
+      <div id="direct-open-block" class="direct-open-block hidden">
+        <button type="button" id="direct-open-btn" class="ts-button">
+          <span id="intro-open-text">Open letter</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =========================================================
+         SECTION 1: PORTRAIT OPENING (.ts-portrait — bleed left, eye-level title)
+         ========================================================= -->
+    <section id="hero" class="ts-portrait">
+      <nav class="menu" data-ts-menu aria-label="Primary navigation">
+        <a href="#hero" rel="home" id="brand-name">Anshelma</a>
+        <a href="#adore">Adore</a>
+        <a href="#letter">Letter</a>
+        <a href="#gallery">Collage</a>
+        <a href="#wish">Wish</a>
+        <button type="button" id="music-toggle" class="menu-music-btn" data-ts-keep aria-pressed="false">
+          <span id="music-label">Play song</span>
+        </button>
+      </nav>
+
+      <h1 class="title ts-title" id="opening-title">Happy belated birthday, Anshelma</h1>
+
+      <p class="context" id="opening-context">
+        September 23 passed a while ago, yet every word I wanted to give you is still right here.
+      </p>
+
+      <div class="work" id="opening-work">
+        <img id="opening-photo" src="" alt="" loading="eager" decoding="async" />
+      </div>
+
+      <div class="action">
+        <a href="#letter" class="ts-button" id="opening-action">Read the letter</a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EDITORIAL STORY FLOW (.ts-flow — pieces 2 through 8)
+         ========================================================= -->
+    <div class="ts-flow">
+      <!-- SECTION 2: Lead Pair (Sunlit Portrait + Pull Statement) -->
+      <section class="piece-2" aria-label="Opening note">
+        <div class="work photo-frame photo-trigger" id="lead-photo-wrap" role="button" tabindex="0">
+          <img id="lead-photo" src="" alt="" loading="lazy" decoding="async" />
+        </div>
+        <p class="context lead-statement ts-title" id="lead-statement"></p>
+      </section>
+
+      <!-- SECTION 3: Wide Feature + Interactive Adoration Index -->
+      <section id="adore" class="piece-3">
+        <h2 class="heading ts-title" id="adore-heading">Why I keep falling for you</h2>
+        <div class="work">
+          <figure class="editorial-figure photo-frame photo-trigger" id="adore-feature-wrap" role="button" tabindex="0">
+            <img id="adore-feature-photo" src="" alt="" loading="lazy" decoding="async" />
+          </figure>
+
+          <!-- Tactile Two-Column Editorial Index (No generic card trio!) -->
+          <div class="adoration-index">
+            <div class="adoration-list" id="adoration-list" role="tablist" aria-label="Reasons I adore you">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="adoration-reader" id="adoration-reader" role="tabpanel" aria-live="polite">
+              <h3 class="reader-title ts-title" id="reader-title"></h3>
+              <p class="reader-note" id="reader-note"></p>
+
+              <div class="extra-reason-bar">
+                <button type="button" id="extra-reason-btn" class="quiet-btn">
+                  <span id="extra-btn-label">Another small reason</span>
+                </button>
+                <span class="extra-counter" id="extra-reason-counter"></span>
+              </div>
+              <p class="extra-reason-text hidden" id="extra-reason-display" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Scale Contrast Pair (Small Detail Portrait + Large Landscape) -->
+      <section class="piece-4" aria-label="Featured photographs">
+        <div class="work photo-frame photo-trigger" id="scale-large-wrap" role="button" tabindex="0">
+          <img id="scale-large-photo" src="" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="other photo-frame photo-trigger" id="scale-small-wrap" role="button" tabindex="0">
+          <img id="scale-small-photo" src="" alt="" loading="lazy" decoding="async" />
+        </div>
+        <p class="context scale-caption" id="scale-context"></p>
+      </section>
+
+      <!-- SECTION 5: Diptych -->
+      <section class="piece-5" aria-label="Paired memories">
+        <div class="work photo-frame photo-trigger" id="diptych-left-wrap" role="button" tabindex="0">
+          <img id="diptych-left-photo" src="" alt="" loading="lazy" decoding="async" />
+        </div>
+
+        <div class="other photo-frame photo-trigger" id="diptych-right-wrap" role="button" tabindex="0">
+          <img id="diptych-right-photo" src="" alt="" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <!-- SECTION 6: The Full Belated Letter in a Quiet Reading Column -->
+      <section id="letter" class="piece-6" aria-labelledby="letter-salutation">
+        <article class="records letter-sheet">
+          <h2 class="letter-salutation ts-title" id="letter-salutation"></h2>
+          <p class="letter-dateline" id="letter-dateline"></p>
+
+          <div class="letter-body" id="letter-body">
+            <!-- Full letter paragraphs populated by app.js -->
+          </div>
+
+          <footer class="letter-signoff">
+            <p class="letter-closing" id="letter-closing"></p>
+            <p class="letter-signature ts-title" id="letter-signature"></p>
+            <p class="letter-ps" id="letter-ps"></p>
+          </footer>
+        </article>
+      </section>
+
+      <!-- SECTION 7: Complete 34-Photo Collage Archive -->
+      <section id="gallery" class="piece-7 gallery-piece">
+        <h2 class="heading ts-title" id="gallery-heading">Thirty-four frames I still return to</h2>
+        <p class="context" id="gallery-subtitle"></p>
+
+        <div class="work gallery-controls-wrap">
+          <div class="gallery-toolbar">
+            <div class="toolbar-group" role="tablist" aria-label="Collage layout">
+              <button type="button" class="tool-btn active" data-view="masonry" role="tab" aria-selected="true">
+                <span class="view-icon icon-masonry" aria-hidden="true"><i></i><i></i><i></i></span>
+                Masonry
+              </button>
+              <button type="button" class="tool-btn" data-view="polaroid" role="tab" aria-selected="false">
+                <span class="view-icon icon-polaroid" aria-hidden="true"><i></i></span>
+                Polaroid
+              </button>
+              <button type="button" class="tool-btn" data-view="strip" role="tab" aria-selected="false">
+                <span class="view-icon icon-strip" aria-hidden="true"><i></i><i></i></span>
+                Film strip
+              </button>
+            </div>
+
+            <div class="toolbar-group" aria-label="Filter photos by orientation">
+              <button type="button" class="filter-btn active" data-filter="all">
+                All (<span id="count-all">34</span>)
+              </button>
+              <button type="button" class="filter-btn" data-filter="portrait">
+                Portrait (<span id="count-portrait">0</span>)
+              </button>
+              <button type="button" class="filter-btn" data-filter="landscape">
+                Landscape (<span id="count-landscape">0</span>)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-full-bleed">
+          <div class="collage-wrapper view-masonry" id="collage-grid" aria-live="polite">
+            <!-- All 34 photos rendered in natural proportions by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: Make a Belated Wish & Blow the Candle -->
+      <section id="wish" class="piece-8">
+        <h2 class="heading ts-title" id="wish-heading">Even late, you still get a wish</h2>
+        <p class="context" id="wish-subtitle"></p>
+
+        <div class="action wish-stage">
+          <div class="wish-interactive-row">
+            <button type="button" id="cake-trigger" class="cake-button" aria-label="Tap to blow out the birthday candle">
+              <div class="cake-illustration" id="cake-illustration">
+                <div class="candle">
+                  <div class="flame-wrap" id="candle-flame">
+                    <div class="flame-outer"></div>
+                    <div class="flame-inner"></div>
+                  </div>
+                  <div class="smoke-wrap" id="candle-smoke" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-body"></div>
+                </div>
+                <div class="cake-tier tier-top">
+                  <div class="icing-drips">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="cake-tier tier-bottom">
+                  <div class="icing-drips">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="cake-band"><span>23 · 09</span></div>
+                </div>
+                <div class="cake-plate"></div>
+              </div>
+            </button>
+
+            <div class="wish-controls">
+              <button type="button" id="blow-btn" class="ts-button">Blow out the candle</button>
+            </div>
+          </div>
+
+          <div id="wish-reveal" class="wish-reveal hidden" aria-live="polite">
+            <h3 class="ts-title" id="wish-after-title"></h3>
+            <p id="wish-after-message"></p>
+            <div class="hug-row">
+              <button type="button" id="hug-btn" class="quiet-btn">
+                <span id="hug-btn-text">Send a hug</span>
+              </button>
+              <span class="hug-status" id="hug-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-line ts-title">Happy belated birthday, Anshelma · September 23</p>
+    <p class="footer-credit" id="footer-names"></p>
+  </footer>
+
+  <!-- =========================================================
+       MINIMAL NOW-PLAYING BAR (TERBUANG DALAM WAKTU)
+       ========================================================= -->
+  <aside class="now-playing-dock" id="now-playing-dock" aria-label="Background song">
+    <button type="button" class="dock-play-btn" id="dock-play-btn" aria-label="Play or pause song">
+      Play
+    </button>
+    <div class="track-info">
+      <p class="track-title" id="track-title">Terbuang Dalam Waktu</p>
+      <p class="track-artist" id="track-artist">Barasuara × Nyanyi Bareng Jakarta × SORE</p>
+      <p class="track-status hidden" id="track-status"></p>
+    </div>
+    <a class="dock-yt-link" id="dock-yt-link" href="https://music.youtube.com/watch?v=-j-FHNsT0Cc" target="_blank"
+      rel="noopener noreferrer" aria-label="Open Terbuang Dalam Waktu on YouTube Music">
+      YT Music
+    </a>
+  </aside>
+
+  <!-- Hidden Offscreen YouTube IFrame Player Host -->
+  <div class="yt-player-host" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- =========================================================
+       FULLSCREEN PHOTO LIGHTBOX
+       ========================================================= -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo">Close</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">Prev</button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">Next</button>
+
+      <figure class="lightbox-figure">
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <figcaption class="lightbox-caption-bar">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 34</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
